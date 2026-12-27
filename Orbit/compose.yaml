@@ -1,0 +1,14 @@
+services:
+  orbit:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_ORIGINS: ${APP_ORIGINS:-}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      MODEL: ${MODEL:-gemini-2.5-flash}
+    volumes:
+      - orbit-data:/data
+volumes:
+  orbit-data:

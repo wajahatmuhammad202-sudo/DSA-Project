@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fbfaff" />
+    <title>Orbit — Study assistant</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/static/fonts/dm-sans.woff2"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <div id="shade"></div>
+    <aside id="sidebar">
+      <header>
+        <a class="brand" href="./"
+          ><img src="/static/logo.svg" width="35" height="35" alt="" />Orbit</a
+        ><button
+          class="icon"
+          id="collapse"
+          title="Collapse sidebar"
+          aria-label="Collapse sidebar"
+          data-icon="panel-left"
+        ></button>
+      </header>
+      <button id="new" class="primary"><i data-icon="plus"></i>New chat</button>
+      <button id="find" class="nav">
+        <i data-icon="search"></i>Search chats<kbd>Ctrl K</kbd>
+      </button>
+      <h3>Workspace</h3>
+      <button id="tasks" class="nav">
+        <i data-icon="square-check-big"></i>Tasks<span id="taskCount"></span>
+      </button>
+      <button id="notes" class="nav">
+        <i data-icon="notebook-text"></i>Notes<span id="noteCount"></span>
+      </button>
+      <button id="lab" class="nav">
+        <i data-icon="network"></i>DSA Lab<span class="labtag">Live</span>
+      </button>
+      <div class="divider"></div>
+      <h3>Recent chats</h3>
+      <nav id="recent" aria-label="Recent chats"></nav>
+      <div class="sidebar-bottom">
+        <button id="guide" class="nav">
+          <i data-icon="book-open"></i>Quick guide
+        </button>
+        <div class="divider"></div>
+        <button id="profile">
+          <span class="avatar" id="avatar"></span
+          ><span class="user"
+            ><b id="name">Guest</b
+            ><small id="loginText">Sign in or sign up</small></span
+          ><i data-icon="chevrons-up-down"></i>
+        </button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button
+          class="icon"
+          id="expand"
+          title="Open sidebar"
+          aria-label="Open sidebar"
+          data-icon="panel-left"
+        ></button>
+        <button id="mode">
+          <span id="signal"></span><span id="modeName">Local mode</span
+          ><i data-icon="chevron-down"></i>
+        </button>
+        <span class="spacer"></span>
+        <button
+          id="export"
+          hidden
+          class="icon"
+          title="Download chat"
+          aria-label="Download chat"
+          data-icon="download"
+        ></button>
+        <button
+          id="theme"
+          class="icon"
+          title="Toggle dark mode"
+          aria-label="Toggle dark mode"
+          data-icon="moon"
+        ></button>
+        <button
+          id="help"
+          class="icon"
+          title="Help and shortcuts"
+          aria-label="Help and shortcuts"
+          data-icon="circle-help"
+        ></button>
+      </header>
+      <section id="home">
+        <div id="welcome">
+          <img
+            id="art"
+            src="/static/orbit.svg"
+            alt="Orbit, a black cat astronaut, peeking over the moon"
+          />
+          <h1>How can I help you today?</h1>
+        </div>
+        <section
+          id="thread"
+          aria-label="Conversation"
+          role="log"
+          aria-live="polite"
+          hidden
+        ></section>
+        <section class="writing">
+          <form id="composer">
+            <div
+              id="suggestions"
+              hidden
+              role="listbox"
+              aria-label="Commands"
+            ></div>
+            <textarea
+              rows="2"
+              aria-label="Message Orbit"
+              placeholder="Ask Orbit anything..."
+              id="input"
+              maxlength="4000"
+              autocomplete="off"
+            ></textarea>
+            <div class="controls">
+              <button type="button" id="commands">
+                <span class="slash">/</span>Commands<i
+                  data-icon="chevron-down"
+                ></i>
+              </button>
+              <span class="spacer"></span><small id="counter"></small>
+              <button
+                class="send"
+                id="send"
+                aria-label="Send message"
+                title="Send message"
+              >
+                <i data-icon="arrow-up"></i>
+              </button>
+            </div>
+          </form>
+          <div id="starters">
+            <button data-prompt="/task ">
+              <i data-icon="square-check-big"></i>Add task
+            </button>
+            <button data-prompt="/note ">
+              <i data-icon="notebook-pen"></i>Save note
+            </button>
+            <button data-prompt="/calc ">
+              <i data-icon="calculator"></i>Calculate
+            </button>
+            <button data-prompt="/search ">
+              <i data-icon="text-search"></i>Search notes
+            </button>
+          </div>
+        </section>
+      </section>
+      <footer>Orbit can make mistakes. Check important information.</footer>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <header>
+        <h2 id="panelTitle"></h2>
+        <button
+          class="icon"
+          id="close"
+          title="Close"
+          aria-label="Close"
+          data-icon="x"
+        ></button>
+      </header>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="question" aria-labelledby="questionTitle">
+      <h2 id="questionTitle">Confirm deletion</h2>
+      <p id="confirmText"></p>
+      <div class="row end">
+        <button id="cancel" class="secondary">Cancel</button
+        ><button id="confirm" class="primary danger">Delete</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
